@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane fx:id="bp" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="764.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="application.AppController">
+	<left>
+		<VBox alignment="TOP_CENTER" prefHeight="612.0" prefWidth="123.0" style="-fx-background-color: #0D1824;" BorderPane.alignment="CENTER">
+			<children>
+				<ImageView fitHeight="103.0" fitWidth="115.0" onMouseClicked="#DASHBOARD" pickOnBounds="true" preserveRatio="true">
+					<image>
+						<Image url="@../img/dashboard-removebg-preview.png" />
+					</image>
+				</ImageView>
+				<Button fx:id="yt" mnemonicParsing="false" onAction="#GererUtilisateur" prefHeight="48.0" prefWidth="129.0" style="-fx-background-color: #0D1824; -fx-border-color: yellow; -fx-border-width: 2px 0px 0px 0px;" text="Gérer Utilisateur" textFill="WHITE">
+					<font>
+						<Font size="14.0" />
+					</font>
+				</Button>
+				<Button layoutX="10.0" layoutY="113.0" mnemonicParsing="false" onAction="#GererGroup" prefHeight="48.0" prefWidth="129.0" style="-fx-background-color: #0D1824; -fx-border-color: yellow; -fx-border-width: 2px 0px 0px 0px;" text="Gérer Groupe" textFill="WHITE">
+					<font>
+						<Font size="14.0" />
+					</font>
+				</Button>
+				<Button layoutX="10.0" layoutY="161.0" mnemonicParsing="false" onAction="#GererModul" prefHeight="48.0" prefWidth="129.0" style="-fx-background-color: #0D1824; -fx-border-color: yellow; -fx-border-width: 2px 0px 0px 0px;" text="Gérer Module" textFill="WHITE">
+					<font>
+						<Font size="14.0" />
+					</font>
+				</Button>
+				<Button layoutX="10.0" layoutY="209.0" mnemonicParsing="false" onAction="#GererPost" prefHeight="48.0" prefWidth="129.0" style="-fx-background-color: #0D1824; -fx-border-color: yellow; -fx-border-width: 2px 0px 2px 0px;" text="Gérer Post" textFill="WHITE">
+					<font>
+						<Font size="14.0" />
+					</font>
+				</Button>
+            <Pane prefHeight="303.0" prefWidth="123.0">
+               <children>
+                  <ImageView fitHeight="39.0" fitWidth="36.0" layoutY="233.0" pickOnBounds="true" preserveRatio="true" />
+               </children>
+            </Pane>
+            <Button layoutX="10.0" layoutY="257.0" mnemonicParsing="false" onAction="#logout" prefHeight="48.0" prefWidth="129.0" style="-fx-background-color: #0D1824; -fx-border-color: yellow; -fx-border-width: 2px 0px 2px 0px;" text="LougOut" textFill="WHITE">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Button>
+			</children>
+		</VBox>
+	</left>
+	<center>
+		<AnchorPane fx:id="ap" prefHeight="600.0" prefWidth="655.0" style="-fx-background-color: #14242B;" BorderPane.alignment="CENTER">
+         <children>
+            <Pane layoutX="14.0" layoutY="22.0" prefHeight="259.0" prefWidth="623.0">
+               <children>
+                  <Pane id="but" layoutX="33.0" layoutY="17.0" prefHeight="85.0" prefWidth="156.0" style="-fx-background-color: #F6F5F5;" styleClass="button">
+                     <children>
+                        <ImageView fitHeight="36.0" fitWidth="35.0" layoutX="7.0" layoutY="9.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../img/utilisateur.png" />
+                           </image>
+                        </ImageView>
+                        <Label alignment="CENTER" layoutX="51.0" prefHeight="52.0" prefWidth="108.0" text="Utilisateur :">
+                           <font>
+                              <Font size="13.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="GUlabel" alignment="CENTER" layoutX="-1.0" layoutY="47.0" prefHeight="36.0" prefWidth="159.0" text="0">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </Pane>
+                  <Pane layoutX="33.0" layoutY="149.0" prefHeight="85.0" prefWidth="156.0" style="-fx-background-color: #F6F5F5;" styleClass="button" stylesheets="@application.css">
+                     <children>
+                        <ImageView fitHeight="36.0" fitWidth="35.0" layoutX="7.0" layoutY="9.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../img/livres.png" />
+                           </image>
+                        </ImageView>
+                        <Label alignment="CENTER" layoutX="51.0" prefHeight="52.0" prefWidth="108.0" text="Module :">
+                           <font>
+                              <Font size="13.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="MDlabel" alignment="CENTER" layoutX="-1.0" layoutY="47.0" prefHeight="36.0" prefWidth="159.0" text="0">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </Pane>
+                  <Pane layoutX="229.0" layoutY="17.0" prefHeight="85.0" prefWidth="156.0" style="-fx-background-color: #F6F5F5;" styleClass="button">
+                     <children>
+                        <ImageView fitHeight="36.0" fitWidth="35.0" layoutX="7.0" layoutY="9.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../img/etudiant-avec-bonnet-de-graduation.png" />
+                           </image>
+                        </ImageView>
+                        <Label alignment="CENTER" layoutX="51.0" prefHeight="52.0" prefWidth="108.0" text="Etudiant :">
+                           <font>
+                              <Font size="13.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="ETlabel" alignment="CENTER" layoutX="-1.0" layoutY="47.0" prefHeight="36.0" prefWidth="159.0" text=" 0  ">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </Pane>
+                  <Pane layoutX="229.0" layoutY="149.0" prefHeight="85.0" prefWidth="156.0" style="-fx-background-color: #F6F5F5;" styleClass="button">
+                     <children>
+                        <ImageView fitHeight="36.0" fitWidth="35.0" layoutX="7.0" layoutY="9.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../img/silhouette-dutilisateurs-multiples.png" />
+                           </image>
+                        </ImageView>
+                        <Label alignment="CENTER" layoutX="51.0" prefHeight="52.0" prefWidth="108.0" text="Group :">
+                           <font>
+                              <Font size="13.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="GRlabel" alignment="CENTER" layoutX="-1.0" layoutY="47.0" prefHeight="36.0" prefWidth="159.0" text="0">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </Pane>
+                  <Pane layoutX="428.0" layoutY="17.0" prefHeight="85.0" prefWidth="157.0" style="-fx-background-color: #F6F5F5;" styleClass="button">
+                     <children>
+                        <ImageView fitHeight="36.0" fitWidth="35.0" layoutX="7.0" layoutY="9.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../img/enseigner.png" />
+                           </image>
+                        </ImageView>
+                        <Label alignment="CENTER" layoutX="51.0" prefHeight="52.0" prefWidth="108.0" text="Enseigant :">
+                           <font>
+                              <Font size="13.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="ENlabel" alignment="CENTER" layoutX="-1.0" layoutY="47.0" prefHeight="36.0" prefWidth="159.0" text="0">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </Pane>
+                  <Pane layoutX="428.0" layoutY="149.0" prefHeight="85.0" prefWidth="158.0" style="-fx-background-color: #F6F5F5;" styleClass="button">
+                     <children>
+                        <ImageView fitHeight="36.0" fitWidth="35.0" layoutX="7.0" layoutY="9.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../img/utilisateur-non-verifie.png" />
+                           </image>
+                        </ImageView>
+                        <Label alignment="CENTER" layoutX="51.0" prefHeight="52.0" prefWidth="108.0" text="Nouv Utilisateur :">
+                           <font>
+                              <Font size="13.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="NVlabel" alignment="CENTER" layoutX="-1.0" layoutY="47.0" prefHeight="36.0" prefWidth="159.0" text="0">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </Pane>
+               </children>
+            </Pane>
+            <Pane layoutX="25.0" layoutY="281.0" prefHeight="311.0" prefWidth="591.0" />
+         </children>
+		</AnchorPane>
+	</center>
+</BorderPane>

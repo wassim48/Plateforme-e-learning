@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.text.Font?>
+
+<HBox alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="655.0" style="-fx-background-color: #14242B;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="application.UserController">
+   <children>
+     <AnchorPane maxWidth="636.0" prefHeight="600.0" prefWidth="636.0">
+         <children>
+            <TableView fx:id="mytable" layoutY="137.0" prefHeight="406.0" prefWidth="636.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+               <columns>
+                  <TableColumn fx:id="nomColumn" prefWidth="93.0" text="Nom" />
+                  <TableColumn fx:id="prenomColumn" prefWidth="85.0" text="Prenom" />
+                  <TableColumn fx:id="telColumn" minWidth="1.0" prefWidth="91.0" text="Tel" />
+                  <TableColumn fx:id="emailColumn" minWidth="0.0" prefWidth="144.0" text="Email" />
+                  <TableColumn fx:id="roleColumn" prefWidth="107.0" text="Role" />
+                  <TableColumn fx:id="usernameColumn" minWidth="0.0" prefWidth="115.0" text="Username" />
+               </columns>
+            </TableView>
+            <Label layoutX="23.0" layoutY="34.0" prefHeight="66.0" prefWidth="360.0" text="Details Utlisateur" textFill="#ffc107" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0">
+               <font>
+                  <Font name="Bauhaus 93" size="36.0" />
+               </font>
+            </Label>
+            <Button fx:id="RendrEt" layoutX="7.0" layoutY="60.0" mnemonicParsing="false" onAction="#rendre_Etudiant" prefHeight="25.0" prefWidth="109.0" style="-fx-background-color: green;" text="rendre Etudiant" textFill="WHITE" />
+            <Button fx:id="RendrEs" layoutX="315.0" layoutY="60.0" mnemonicParsing="false" onAction="#rendre_Enseigant" style="-fx-background-color: blue;" text="Rendre Enseigant" textFill="WHITE" />
+            <Button fx:id="Suoprimer" layoutX="527.0" layoutY="60.0" mnemonicParsing="false" onAction="#Supprime" prefHeight="25.0" prefWidth="109.0" style="-fx-background-color: red;" text="Supprimer" textFill="WHITE" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="60.0" />
+            <Label fx:id="conlabel" alignment="CENTER" layoutY="161.0" prefHeight="33.0" prefWidth="636.0" textFill="#ffc107">
+               <font>
+                  <Font size="18.0" />
+               </font>
+            </Label>
+            <MenuButton fx:id="groupMenuButton" layoutX="11.0" layoutY="91.0" mnemonicParsing="false" style="-fx-background-color: #2bf82b;" text="Select Group" textFill="WHITE" />
+            <MenuButton fx:id="groupMenuButtonEns" layoutX="265.0" layoutY="91.0" mnemonicParsing="false" style="-fx-background-color: #3d5790;" text="Select Group" textFill="WHITE" />
+            <MenuButton fx:id="moduleMenuButton" layoutX="372.0" layoutY="91.0" mnemonicParsing="false" style="-fx-background-color: #637aeb;" text="Select Module" textFill="WHITE" />
+         </children>
+      </AnchorPane>
+   </children>
+</HBox>

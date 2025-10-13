@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<HBox alignment="BASELINE_CENTER" minHeight="-Infinity" minWidth="-Infinity" prefHeight="530.0" prefWidth="600.0" style="-fx-background-color: #14242B;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="application.PostController">
+   <children>
+      <VBox prefHeight="399.0" prefWidth="413.0">
+         <children>
+            <HBox prefHeight="0.0" prefWidth="413.0" spacing="10">
+               <Label fx:id="myLabel" prefHeight="28.0" prefWidth="379.0" text="Detail Post" textFill="#ffc107">
+                  <font>
+                     <Font name="Bauhaus 93" size="24.0" />
+                  </font>
+               </Label>
+            </HBox>
+            <TextArea fx:id="zonetextecrit" prefHeight="111.0" prefWidth="373.0" promptText="Créer une publication" />
+            <Button fx:id="buttonenvoyer" mnemonicParsing="false" onAction="#createNewPost" style="-fx-background-color: #0D1824; -fx-border-color: #ffc107; -fx-border-width: 2px 2px 2px 2px;" text="envoyer" textFill="#ffc107" />
+            <ScrollPane VBox.vgrow="ALWAYS">
+               <VBox fx:id="postsContainer" prefHeight="1.0000211E7" prefWidth="411.0" />
+            </ScrollPane>
+         </children>
+      </VBox>
+   </children>
+</HBox>
