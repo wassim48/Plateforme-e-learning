@@ -1,9 +1,9 @@
 package application;
 
-import java.sql.Statement;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
 import java.io.IOException;
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.ResultSet;
 
 import javafx.fxml.FXML;
@@ -139,53 +139,35 @@ public class Utilisateur {
 	 private Parent root;
 	 String fullname;
 	
-	@FXML 
+    @FXML
     public void checkLogin() {
-    	username = usernameField.getText();
-        password = passwordField.getText();
-     
-        Utilisateur.setSharedUsername(username);
+        String login = usernameField.getText();
+        String suppliedPassword = passwordField.getText();
+        String query = "SELECT Nom, Prenom, Role FROM utilisateur WHERE UserName = ? AND Passeword = ?";
 
-        
-       
-        
-
-        try {
-            Connection connection = DbConnect.getConnection();
-            Statement statement = connection.createStatement();
-
-            ResultSet resultSet = statement.executeQuery("SELECT * FROM utilisateur WHERE UserName = '" +username + "' AND Passeword = '" + password + "'");
-
-            if (resultSet.next()) {
-                Nom = resultSet.getString("Nom");
-                Prenom = resultSet.getString("Prenom");
-                Role = resultSet.getString("Role");
-                
-                
-                
-               fullname = Nom + " " + Prenom+ " - "+Role; 
-               
-               Utilisateur.setSharedfullname(fullname);
-
-                if (Role.equals("admin")) {
-                    	
-						switchToApp(username);
-						
-                	//myLabel.setText("hello"+Nom+" "+Prenom);
-                } else {
-                    myLabel.setText("You are not an admin.");
+        try (Connection connection = DbConnect.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query)) {
+            statement.setString(1, login);
+            statement.setString(2, suppliedPassword);
+            try (ResultSet result = statement.executeQuery()) {
+                if (!result.next()) {
+                    myLabel.setText("Invalid username or password.");
+                    return;
                 }
-            } else {
-                myLabel.setText("Invalid username or password.");
-                
-				
+                String role = result.getString("Role");
+                if (!"admin".equals(role)) {
+                    myLabel.setText("You are not an admin.");
+                    return;
+                }
+                setSharedUsername(login);
+                setSharedfullname(result.getString("Nom") + " " + result.getString("Prenom") + " - " + role);
+                switchToApp(login);
             }
-
-            connection.close();
-        } catch (Exception e) {
-            System.out.println(e);
+        } catch (SQLException | IOException error) {
+            myLabel.setText("Sign-in is unavailable.");
         }
     }
+
 	private static String sharedUsername;
 
     public static String getSharedUsername() {
